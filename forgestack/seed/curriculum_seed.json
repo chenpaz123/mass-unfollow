@@ -1,0 +1,1427 @@
+{
+  "schema_version": "1.0.0",
+  "youtube_channel_whitelist": [
+    {
+      "name": "Hussein Nasser",
+      "focus": [
+        "backend",
+        "postgres",
+        "networking",
+        "async"
+      ]
+    },
+    {
+      "name": "ArjanCodes",
+      "focus": [
+        "python",
+        "architecture",
+        "testing",
+        "fastapi"
+      ]
+    },
+    {
+      "name": "ByteByteGo",
+      "focus": [
+        "system-design",
+        "caching",
+        "queues",
+        "architecture"
+      ]
+    },
+    {
+      "name": "TechWorld with Nana",
+      "focus": [
+        "docker",
+        "cicd",
+        "cloud",
+        "devops"
+      ]
+    },
+    {
+      "name": "Bret Fisher Docker and DevOps",
+      "focus": [
+        "docker",
+        "containers"
+      ]
+    },
+    {
+      "name": "Anthropic",
+      "focus": [
+        "ai",
+        "agents",
+        "evals",
+        "mcp"
+      ]
+    },
+    {
+      "name": "AI Engineer",
+      "focus": [
+        "ai",
+        "rag",
+        "agents",
+        "evals",
+        "llmops"
+      ]
+    },
+    {
+      "name": "Jordan has no life",
+      "focus": [
+        "system-design",
+        "databases",
+        "distributed"
+      ]
+    }
+  ],
+  "worlds": [
+    {
+      "slug": "world-1-backend-core",
+      "title": "World 1: Backend Core & Data Integrity",
+      "order_index": 1,
+      "description": "Build deterministic, concurrency-safe APIs and relational data models that survive real production traffic.",
+      "nodes": [
+        {
+          "slug": "w1-postgres-modeling-indexes",
+          "title": "PostgreSQL Schema Modeling & Indexes",
+          "order_index": 1,
+          "is_boss_fight": false,
+          "domain_tag": "SQL",
+          "prerequisites": [],
+          "verification_tracks": [
+            "postgres_sql"
+          ],
+          "root_cause_tags": [
+            "missing_index",
+            "bad_composite_index_order",
+            "missing_constraint"
+          ],
+          "youtube_query": "PostgreSQL B-tree composite indexing internals",
+          "preferred_channels": [
+            "Hussein Nasser"
+          ],
+          "official_docs": [
+            {
+              "title": "PostgreSQL Indexes Documentation",
+              "url": "https://www.postgresql.org/docs/16/indexes.html"
+            },
+            {
+              "title": "Use The Index, Luke",
+              "url": "https://use-the-index-luke.com/"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "B-Tree Index",
+            "Composite Index",
+            "Selectivity",
+            "Covering Index"
+          ]
+        },
+        {
+          "slug": "w1-explain-analyze",
+          "title": "EXPLAIN ANALYZE & Query Planning",
+          "order_index": 2,
+          "is_boss_fight": false,
+          "domain_tag": "SQL",
+          "prerequisites": [
+            "w1-postgres-modeling-indexes"
+          ],
+          "verification_tracks": [
+            "postgres_sql"
+          ],
+          "root_cause_tags": [
+            "seq_scan_on_large_table",
+            "non_sargable_predicate",
+            "stale_statistics"
+          ],
+          "youtube_query": "PostgreSQL EXPLAIN ANALYZE index scan vs seq scan",
+          "preferred_channels": [
+            "Hussein Nasser"
+          ],
+          "official_docs": [
+            {
+              "title": "PostgreSQL Using EXPLAIN",
+              "url": "https://www.postgresql.org/docs/16/using-explain.html"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "EXPLAIN ANALYZE",
+            "Seq Scan",
+            "Index Only Scan",
+            "SARGable Query"
+          ]
+        },
+        {
+          "slug": "w1-acid-transactions-locks",
+          "title": "ACID Transactions, Isolation & Row Locks",
+          "order_index": 3,
+          "is_boss_fight": false,
+          "domain_tag": "Concurrency",
+          "prerequisites": [
+            "w1-explain-analyze"
+          ],
+          "verification_tracks": [
+            "postgres_sql",
+            "python_pytest"
+          ],
+          "root_cause_tags": [
+            "race_condition",
+            "lost_update",
+            "deadlock",
+            "missing_for_update"
+          ],
+          "youtube_query": "PostgreSQL ACID transactions isolation levels SELECT FOR UPDATE",
+          "preferred_channels": [
+            "Hussein Nasser",
+            "ByteByteGo"
+          ],
+          "official_docs": [
+            {
+              "title": "PostgreSQL Concurrency Control",
+              "url": "https://www.postgresql.org/docs/16/mvcc.html"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "ACID",
+            "MVCC",
+            "SELECT FOR UPDATE",
+            "Deadlock",
+            "Read Committed"
+          ]
+        },
+        {
+          "slug": "w1-rest-auth-rbac",
+          "title": "REST Contracts, AuthN & RBAC Security",
+          "order_index": 4,
+          "is_boss_fight": false,
+          "domain_tag": "Security",
+          "prerequisites": [
+            "w1-acid-transactions-locks"
+          ],
+          "verification_tracks": [
+            "python_pytest",
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "idor_bola",
+            "broken_rbac",
+            "mass_assignment",
+            "missing_rate_limit"
+          ],
+          "youtube_query": "FastAPI authentication authorization RBAC JWT best practices",
+          "preferred_channels": [
+            "ArjanCodes",
+            "ByteByteGo"
+          ],
+          "official_docs": [
+            {
+              "title": "FastAPI Security Tutorial",
+              "url": "https://fastapi.tiangolo.com/tutorial/security/"
+            },
+            {
+              "title": "OWASP API Security Top 10",
+              "url": "https://owasp.org/API-Security/"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "RBAC",
+            "IDOR / BOLA",
+            "JWT",
+            "Rate Limiting"
+          ]
+        },
+        {
+          "slug": "w1-idempotency-pytest",
+          "title": "Idempotency Keys & Integration Pytest",
+          "order_index": 5,
+          "is_boss_fight": false,
+          "domain_tag": "Concurrency",
+          "prerequisites": [
+            "w1-rest-auth-rbac"
+          ],
+          "verification_tracks": [
+            "python_pytest"
+          ],
+          "root_cause_tags": [
+            "missing_idempotency",
+            "double_charge_retry",
+            "flaky_test_state"
+          ],
+          "youtube_query": "API idempotency keys distributed systems backend",
+          "preferred_channels": [
+            "ByteByteGo",
+            "ArjanCodes"
+          ],
+          "official_docs": [
+            {
+              "title": "FastAPI Testing Guide",
+              "url": "https://fastapi.tiangolo.com/tutorial/testing/"
+            },
+            {
+              "title": "Pytest Documentation",
+              "url": "https://docs.pytest.org/"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Idempotency Key",
+            "Integration Test",
+            "Optimistic Locking"
+          ]
+        },
+        {
+          "slug": "w1-boss-ledger-api",
+          "title": "Boss Fight: Concurrency-Safe Resource Ledger API",
+          "order_index": 6,
+          "is_boss_fight": true,
+          "domain_tag": "Concurrency",
+          "prerequisites": [
+            "w1-idempotency-pytest"
+          ],
+          "verification_tracks": [
+            "python_pytest",
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "race_condition",
+            "missing_idempotency",
+            "idor_bola",
+            "lost_update"
+          ],
+          "youtube_query": "building double entry ledger database backend design",
+          "preferred_channels": [
+            "ByteByteGo",
+            "Hussein Nasser"
+          ],
+          "official_docs": [
+            {
+              "title": "PostgreSQL Explicit Locking",
+              "url": "https://www.postgresql.org/docs/16/explicit-locking.html"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Append-Only Ledger",
+            "Double-Spend Prevention",
+            "Atomic Transfer"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "world-2-async-resilience",
+      "title": "World 2: Asynchrony, Queues & Resilience",
+      "order_index": 2,
+      "description": "Decouple slow work from HTTP requests, eliminate performance bottlenecks, and survive partial failures.",
+      "nodes": [
+        {
+          "slug": "w2-python-asyncio",
+          "title": "Python Asyncio, Event Loop Blocking & Pools",
+          "order_index": 1,
+          "is_boss_fight": false,
+          "domain_tag": "Async/Queues",
+          "prerequisites": [
+            "w1-boss-ledger-api"
+          ],
+          "verification_tracks": [
+            "python_pytest"
+          ],
+          "root_cause_tags": [
+            "blocking_event_loop",
+            "connection_pool_exhaustion",
+            "unbounded_concurrency"
+          ],
+          "youtube_query": "Python asyncio FastAPI event loop blocking pitfalls",
+          "preferred_channels": [
+            "ArjanCodes",
+            "Hussein Nasser"
+          ],
+          "official_docs": [
+            {
+              "title": "Python Asyncio Documentation",
+              "url": "https://docs.python.org/3/library/asyncio.html"
+            },
+            {
+              "title": "FastAPI Concurrency & Async",
+              "url": "https://fastapi.tiangolo.com/async/"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Event Loop",
+            "Coroutine",
+            "Connection Pool",
+            "Semaphore"
+          ]
+        },
+        {
+          "slug": "w2-redis-task-queues",
+          "title": "Background Workers, Redis & Task Queues",
+          "order_index": 2,
+          "is_boss_fight": false,
+          "domain_tag": "Async/Queues",
+          "prerequisites": [
+            "w2-python-asyncio"
+          ],
+          "verification_tracks": [
+            "python_pytest",
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "sync_heavy_work_in_http",
+            "missing_backpressure",
+            "non_idempotent_worker"
+          ],
+          "youtube_query": "message queues background jobs Redis architecture",
+          "preferred_channels": [
+            "ByteByteGo",
+            "Hussein Nasser"
+          ],
+          "official_docs": [
+            {
+              "title": "Redis Documentation",
+              "url": "https://redis.io/docs/latest/"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Task Queue",
+            "Backpressure",
+            "At-Least-Once Delivery",
+            "Outbox Pattern"
+          ]
+        },
+        {
+          "slug": "w2-retries-backoff-dlq",
+          "title": "Retries, Exponential Backoff, Jitter & DLQ",
+          "order_index": 3,
+          "is_boss_fight": false,
+          "domain_tag": "Async/Queues",
+          "prerequisites": [
+            "w2-redis-task-queues"
+          ],
+          "verification_tracks": [
+            "python_pytest"
+          ],
+          "root_cause_tags": [
+            "retry_storm",
+            "missing_dlq",
+            "missing_timeout",
+            "poison_pill_message"
+          ],
+          "youtube_query": "exponential backoff jitter dead letter queue circuit breaker",
+          "preferred_channels": [
+            "ByteByteGo"
+          ],
+          "official_docs": [
+            {
+              "title": "AWS Builders Library: Timeouts, Retries and Backoff with Jitter",
+              "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Exponential Backoff",
+            "Jitter",
+            "Dead Letter Queue",
+            "Circuit Breaker"
+          ]
+        },
+        {
+          "slug": "w2-caching-n-plus-one",
+          "title": "Caching Strategies & Eliminating N+1 Queries",
+          "order_index": 4,
+          "is_boss_fight": false,
+          "domain_tag": "SQL",
+          "prerequisites": [
+            "w2-retries-backoff-dlq"
+          ],
+          "verification_tracks": [
+            "python_pytest",
+            "postgres_sql"
+          ],
+          "root_cause_tags": [
+            "sql_n_plus_one",
+            "cache_stampede",
+            "stale_cache_invalidation"
+          ],
+          "youtube_query": "caching strategies cache stampede N+1 query problem",
+          "preferred_channels": [
+            "ByteByteGo",
+            "Hussein Nasser"
+          ],
+          "official_docs": [
+            {
+              "title": "SQLAlchemy Relationship Loading Techniques",
+              "url": "https://docs.sqlalchemy.org/en/20/orm/queryguide/relationships.html"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Cache-Aside",
+            "Cache Stampede",
+            "N+1 Query",
+            "TTL"
+          ]
+        },
+        {
+          "slug": "w2-structured-logging-obs",
+          "title": "Structured Logging, Correlation IDs & Metrics",
+          "order_index": 5,
+          "is_boss_fight": false,
+          "domain_tag": "Async/Queues",
+          "prerequisites": [
+            "w2-caching-n-plus-one"
+          ],
+          "verification_tracks": [
+            "python_pytest",
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "pii_in_logs",
+            "missing_correlation_id",
+            "swallowed_exception"
+          ],
+          "youtube_query": "observability structured logging tracing metrics backend",
+          "preferred_channels": [
+            "ByteByteGo",
+            "ArjanCodes"
+          ],
+          "official_docs": [
+            {
+              "title": "OpenTelemetry Concepts",
+              "url": "https://opentelemetry.io/docs/concepts/"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Structured Logging",
+            "Correlation ID",
+            "RED Metrics",
+            "P99 Latency"
+          ]
+        },
+        {
+          "slug": "w2-boss-resilient-worker",
+          "title": "Boss Fight: Crash-Proof Async Job Pipeline",
+          "order_index": 6,
+          "is_boss_fight": true,
+          "domain_tag": "Async/Queues",
+          "prerequisites": [
+            "w2-structured-logging-obs"
+          ],
+          "verification_tracks": [
+            "python_pytest",
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "non_idempotent_worker",
+            "retry_storm",
+            "missing_dlq",
+            "blocking_event_loop"
+          ],
+          "youtube_query": "fault tolerant job queue distributed worker design",
+          "preferred_channels": [
+            "ByteByteGo",
+            "Jordan has no life"
+          ],
+          "official_docs": [
+            {
+              "title": "Redis Reliable Queue Patterns",
+              "url": "https://redis.io/docs/latest/develop/data-types/streams/"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Graceful Shutdown",
+            "Visibility Timeout",
+            "Poison Pill"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "world-3-production-ownership",
+      "title": "World 3: Production Ownership",
+      "order_index": 3,
+      "description": "Package, secure, automate, and deploy backend services cleanly under 'You build it, you run it'.",
+      "nodes": [
+        {
+          "slug": "w3-docker-hardening",
+          "title": "Multi-Stage Dockerfiles & Container Hardening",
+          "order_index": 1,
+          "is_boss_fight": false,
+          "domain_tag": "Docker/CI",
+          "prerequisites": [
+            "w2-boss-resilient-worker"
+          ],
+          "verification_tracks": [
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "container_running_as_root",
+            "bloated_image_layer_cache",
+            "secrets_baked_in_image"
+          ],
+          "youtube_query": "Docker multi stage build security non root best practices",
+          "preferred_channels": [
+            "TechWorld with Nana",
+            "Bret Fisher Docker and DevOps"
+          ],
+          "official_docs": [
+            {
+              "title": "Docker Best Practices",
+              "url": "https://docs.docker.com/build/building/best-practices/"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Multi-Stage Build",
+            "Layer Caching",
+            "Non-Root Container",
+            "Distroless"
+          ]
+        },
+        {
+          "slug": "w3-compose-networking",
+          "title": "Compose Networking, Healthchecks & Volumes",
+          "order_index": 2,
+          "is_boss_fight": false,
+          "domain_tag": "Docker/CI",
+          "prerequisites": [
+            "w3-docker-hardening"
+          ],
+          "verification_tracks": [
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "exposed_internal_port",
+            "missing_healthcheck",
+            "ephemeral_db_data"
+          ],
+          "youtube_query": "Docker Compose networking healthcheck volumes production",
+          "preferred_channels": [
+            "TechWorld with Nana",
+            "Bret Fisher Docker and DevOps"
+          ],
+          "official_docs": [
+            {
+              "title": "Docker Compose Networking",
+              "url": "https://docs.docker.com/compose/how-tos/networking/"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Internal Network",
+            "Healthcheck",
+            "Named Volume",
+            "Reverse Proxy"
+          ]
+        },
+        {
+          "slug": "w3-github-actions-ci",
+          "title": "CI Pipelines: Lint, Typecheck, Pytest & Secret Scans",
+          "order_index": 3,
+          "is_boss_fight": false,
+          "domain_tag": "Docker/CI",
+          "prerequisites": [
+            "w3-compose-networking"
+          ],
+          "verification_tracks": [
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "unpinned_ci_action",
+            "missing_ci_test_gate",
+            "leaked_ci_secret"
+          ],
+          "youtube_query": "GitHub Actions CI CD Python Docker pipeline best practices",
+          "preferred_channels": [
+            "TechWorld with Nana"
+          ],
+          "official_docs": [
+            {
+              "title": "GitHub Actions Documentation",
+              "url": "https://docs.github.com/en/actions"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "CI/CD Pipeline",
+            "Artifact Pinning",
+            "Secret Scanning",
+            "Quality Gate"
+          ]
+        },
+        {
+          "slug": "w3-aws-core-iam",
+          "title": "Practical Cloud Essentials & Least-Privilege IAM",
+          "order_index": 4,
+          "is_boss_fight": false,
+          "domain_tag": "Security",
+          "prerequisites": [
+            "w3-github-actions-ci"
+          ],
+          "verification_tracks": [
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "wildcard_iam_policy",
+            "public_s3_bucket",
+            "hardcoded_cloud_keys"
+          ],
+          "youtube_query": "AWS IAM least privilege ECS RDS S3 backend architecture",
+          "preferred_channels": [
+            "TechWorld with Nana",
+            "ByteByteGo"
+          ],
+          "official_docs": [
+            {
+              "title": "AWS IAM Best Practices",
+              "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Least Privilege",
+            "IAM Role",
+            "Presigned URL",
+            "Managed Database"
+          ]
+        },
+        {
+          "slug": "w3-secrets-migrations-rollback",
+          "title": "Zero-Downtime Migrations, Secrets & Rollbacks",
+          "order_index": 5,
+          "is_boss_fight": false,
+          "domain_tag": "Docker/CI",
+          "prerequisites": [
+            "w3-aws-core-iam"
+          ],
+          "verification_tracks": [
+            "postgres_sql",
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "destructive_migration_lock",
+            "non_backward_compatible_schema",
+            "missing_rollback_plan"
+          ],
+          "youtube_query": "zero downtime database migrations expand contract rollback",
+          "preferred_channels": [
+            "ByteByteGo",
+            "Hussein Nasser"
+          ],
+          "official_docs": [
+            {
+              "title": "Alembic Documentation",
+              "url": "https://alembic.sqlalchemy.org/en/latest/"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Expand-Contract Pattern",
+            "CONCURRENTLY Index",
+            "Blue-Green Deploy",
+            "Rollback"
+          ]
+        },
+        {
+          "slug": "w3-boss-prod-release",
+          "title": "Boss Fight: Production Hardening & Rollback Audit",
+          "order_index": 6,
+          "is_boss_fight": true,
+          "domain_tag": "Docker/CI",
+          "prerequisites": [
+            "w3-secrets-migrations-rollback"
+          ],
+          "verification_tracks": [
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "container_running_as_root",
+            "exposed_internal_port",
+            "destructive_migration_lock",
+            "wildcard_iam_policy"
+          ],
+          "youtube_query": "production deployment checklist rollback strategy backend",
+          "preferred_channels": [
+            "TechWorld with Nana",
+            "ByteByteGo"
+          ],
+          "official_docs": [
+            {
+              "title": "12-Factor App Methodology",
+              "url": "https://12factor.net/"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "12-Factor App",
+            "Blast Radius",
+            "Immutable Infrastructure"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "world-4-ai-rag",
+      "title": "World 4: AI Engineering & Deep RAG",
+      "order_index": 4,
+      "description": "Master LLM mechanics, structured outputs, vector indexing, and production-grade hybrid retrieval.",
+      "nodes": [
+        {
+          "slug": "w4-llm-mechanics-caching",
+          "title": "LLM Mechanics: Tokens, Context Rot & Prompt Caching",
+          "order_index": 1,
+          "is_boss_fight": false,
+          "domain_tag": "RAG",
+          "prerequisites": [
+            "w1-boss-ledger-api"
+          ],
+          "verification_tracks": [
+            "python_pytest",
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "lost_in_the_middle",
+            "unbounded_prompt_tokens",
+            "cache_prefix_busting"
+          ],
+          "youtube_query": "prompt caching context window LLM engineering production",
+          "preferred_channels": [
+            "Anthropic",
+            "AI Engineer"
+          ],
+          "official_docs": [
+            {
+              "title": "Anthropic Prompt Caching Docs",
+              "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Tokenization",
+            "Lost in the Middle",
+            "Prompt Caching",
+            "Temperature"
+          ]
+        },
+        {
+          "slug": "w4-structured-outputs",
+          "title": "Strict Structured Outputs & Self-Repair Loops",
+          "order_index": 2,
+          "is_boss_fight": false,
+          "domain_tag": "RAG",
+          "prerequisites": [
+            "w4-llm-mechanics-caching"
+          ],
+          "verification_tracks": [
+            "python_pytest"
+          ],
+          "root_cause_tags": [
+            "unvalidated_llm_json",
+            "infinite_retry_loop",
+            "schema_hallucination"
+          ],
+          "youtube_query": "LLM structured outputs Pydantic JSON schema validation",
+          "preferred_channels": [
+            "AI Engineer",
+            "ArjanCodes"
+          ],
+          "official_docs": [
+            {
+              "title": "Pydantic v2 Documentation",
+              "url": "https://docs.pydantic.dev/latest/"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Structured Outputs",
+            "Constrained Decoding",
+            "Validation Repair Loop"
+          ]
+        },
+        {
+          "slug": "w4-embeddings-pgvector-hnsw",
+          "title": "Embeddings, Cosine Distance & HNSW in pgvector",
+          "order_index": 3,
+          "is_boss_fight": false,
+          "domain_tag": "RAG",
+          "prerequisites": [
+            "w4-structured-outputs",
+            "w1-explain-analyze"
+          ],
+          "verification_tracks": [
+            "postgres_sql",
+            "python_pytest"
+          ],
+          "root_cause_tags": [
+            "missing_hnsw_index",
+            "embedding_model_mismatch",
+            "naive_post_filtering"
+          ],
+          "youtube_query": "pgvector HNSW vector search embeddings PostgreSQL internals",
+          "preferred_channels": [
+            "Hussein Nasser",
+            "AI Engineer"
+          ],
+          "official_docs": [
+            {
+              "title": "pgvector GitHub & Docs",
+              "url": "https://github.com/pgvector/pgvector"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Embedding",
+            "Cosine Similarity",
+            "HNSW",
+            "Approximate Nearest Neighbor"
+          ]
+        },
+        {
+          "slug": "w4-chunking-hybrid-rrf",
+          "title": "Chunking, Hybrid Search (BM25 + Vector) & RRF",
+          "order_index": 4,
+          "is_boss_fight": false,
+          "domain_tag": "RAG",
+          "prerequisites": [
+            "w4-embeddings-pgvector-hnsw"
+          ],
+          "verification_tracks": [
+            "postgres_sql",
+            "python_pytest"
+          ],
+          "root_cause_tags": [
+            "bad_chunk_boundaries",
+            "pure_vector_exact_match_miss",
+            "broken_rrf_fusion"
+          ],
+          "youtube_query": "hybrid search BM25 vector reciprocal rank fusion RAG chunking",
+          "preferred_channels": [
+            "AI Engineer",
+            "Anthropic"
+          ],
+          "official_docs": [
+            {
+              "title": "Anthropic Contextual Retrieval",
+              "url": "https://www.anthropic.com/news/contextual-retrieval"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Hybrid Search",
+            "BM25",
+            "Reciprocal Rank Fusion (RRF)",
+            "Parent-Child Chunking"
+          ]
+        },
+        {
+          "slug": "w4-reranking-rbac-finetuning",
+          "title": "Reranking, RBAC-Filtered RAG & RAG vs. Fine-Tuning",
+          "order_index": 5,
+          "is_boss_fight": false,
+          "domain_tag": "RAG",
+          "prerequisites": [
+            "w4-chunking-hybrid-rrf"
+          ],
+          "verification_tracks": [
+            "python_pytest",
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "rag_permission_leak",
+            "premature_finetuning",
+            "missing_reranker"
+          ],
+          "youtube_query": "RAG reranking cross encoder permissions vs fine tuning",
+          "preferred_channels": [
+            "AI Engineer",
+            "Anthropic"
+          ],
+          "official_docs": [
+            {
+              "title": "PostgreSQL Full Text Search",
+              "url": "https://www.postgresql.org/docs/16/textsearch.html"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Cross-Encoder Reranker",
+            "Pre-Filtering RBAC",
+            "Fine-Tuning vs. RAG",
+            "Recall@K"
+          ]
+        },
+        {
+          "slug": "w4-boss-hybrid-rag",
+          "title": "Boss Fight: Permission-Aware Hybrid RAG Engine",
+          "order_index": 6,
+          "is_boss_fight": true,
+          "domain_tag": "RAG",
+          "prerequisites": [
+            "w4-reranking-rbac-finetuning"
+          ],
+          "verification_tracks": [
+            "postgres_sql",
+            "python_pytest",
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "rag_permission_leak",
+            "pure_vector_exact_match_miss",
+            "broken_rrf_fusion",
+            "missing_hnsw_index"
+          ],
+          "youtube_query": "production RAG architecture hybrid search evaluation",
+          "preferred_channels": [
+            "AI Engineer",
+            "Anthropic"
+          ],
+          "official_docs": [
+            {
+              "title": "pgvector Iterative Index Scans",
+              "url": "https://github.com/pgvector/pgvector#filtering"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Retrieval Pipeline",
+            "Groundedness",
+            "Citation Verification"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "world-5-agents-evals",
+      "title": "World 5: Agents, Security, Evals & LLMOps",
+      "order_index": 5,
+      "description": "Engineer bounded autonomous agents with tool safety, systematic Evals, and strict cost/latency observability.",
+      "nodes": [
+        {
+          "slug": "w5-tool-calling-mcp",
+          "title": "Tool Calling, Schema Design & MCP",
+          "order_index": 1,
+          "is_boss_fight": false,
+          "domain_tag": "Agents/Evals",
+          "prerequisites": [
+            "w4-boss-hybrid-rag"
+          ],
+          "verification_tracks": [
+            "python_pytest"
+          ],
+          "root_cause_tags": [
+            "ambiguous_tool_schema",
+            "unhandled_tool_error",
+            "tool_argument_injection"
+          ],
+          "youtube_query": "MCP Model Context Protocol tool calling engineering",
+          "preferred_channels": [
+            "Anthropic",
+            "AI Engineer"
+          ],
+          "official_docs": [
+            {
+              "title": "Model Context Protocol Docs",
+              "url": "https://modelcontextprotocol.io/introduction"
+            },
+            {
+              "title": "Anthropic Tool Use Guide",
+              "url": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Tool Calling",
+            "MCP",
+            "Tool Schema",
+            "Deterministic Tool Boundary"
+          ]
+        },
+        {
+          "slug": "w5-workflows-vs-agents",
+          "title": "Workflows vs. Agents (State Graphs & ReAct)",
+          "order_index": 2,
+          "is_boss_fight": false,
+          "domain_tag": "Agents/Evals",
+          "prerequisites": [
+            "w5-tool-calling-mcp"
+          ],
+          "verification_tracks": [
+            "python_pytest",
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "unbounded_agent_loop",
+            "over_agentified_workflow",
+            "missing_state_checkpoint"
+          ],
+          "youtube_query": "building effective agents workflows vs autonomous agents",
+          "preferred_channels": [
+            "Anthropic",
+            "AI Engineer"
+          ],
+          "official_docs": [
+            {
+              "title": "Anthropic: Building Effective Agents",
+              "url": "https://www.anthropic.com/research/building-effective-agents"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Agentic Workflow",
+            "ReAct Loop",
+            "State Graph",
+            "Max Iterations Cap"
+          ]
+        },
+        {
+          "slug": "w5-context-memory",
+          "title": "Context Engineering, Sliding Windows & Compaction",
+          "order_index": 3,
+          "is_boss_fight": false,
+          "domain_tag": "Agents/Evals",
+          "prerequisites": [
+            "w5-workflows-vs-agents"
+          ],
+          "verification_tracks": [
+            "python_pytest"
+          ],
+          "root_cause_tags": [
+            "context_window_overflow",
+            "memory_pollution",
+            "token_budget_blowup"
+          ],
+          "youtube_query": "context engineering agent memory compaction production",
+          "preferred_channels": [
+            "Anthropic",
+            "AI Engineer"
+          ],
+          "official_docs": [
+            {
+              "title": "Anthropic Context Engineering Guide",
+              "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Context Engineering",
+            "Sliding Window",
+            "Context Compaction",
+            "Working Memory"
+          ]
+        },
+        {
+          "slug": "w5-ai-security-guardrails",
+          "title": "Prompt Injection Defense, Least Privilege & HITL",
+          "order_index": 4,
+          "is_boss_fight": false,
+          "domain_tag": "Security",
+          "prerequisites": [
+            "w5-context-memory"
+          ],
+          "verification_tracks": [
+            "python_pytest",
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "prompt_injection",
+            "indirect_prompt_injection",
+            "overprivileged_agent_tool",
+            "missing_hitl_approval"
+          ],
+          "youtube_query": "prompt injection indirect injection AI agent security guardrails",
+          "preferred_channels": [
+            "AI Engineer",
+            "Anthropic"
+          ],
+          "official_docs": [
+            {
+              "title": "OWASP Top 10 for LLM Applications",
+              "url": "https://genai.owasp.org/llm-top-10/"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Prompt Injection",
+            "Indirect Injection",
+            "Human-in-the-Loop (HITL)",
+            "Guardrail"
+          ]
+        },
+        {
+          "slug": "w5-evals-llmops",
+          "title": "Golden Datasets, LLM-as-a-Judge, Routing & Tracing",
+          "order_index": 5,
+          "is_boss_fight": false,
+          "domain_tag": "Agents/Evals",
+          "prerequisites": [
+            "w5-ai-security-guardrails",
+            "w3-github-actions-ci"
+          ],
+          "verification_tracks": [
+            "python_pytest",
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "vibe_based_eval",
+            "judge_position_bias",
+            "missing_cost_tracing",
+            "no_model_routing"
+          ],
+          "youtube_query": "LLM evals LLM as a judge tracing model routing production",
+          "preferred_channels": [
+            "AI Engineer",
+            "Anthropic"
+          ],
+          "official_docs": [
+            {
+              "title": "Anthropic Evaluation Best Practices",
+              "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/develop-tests"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Golden Dataset",
+            "LLM-as-a-Judge",
+            "Model Routing",
+            "LLM Trace"
+          ]
+        },
+        {
+          "slug": "w5-boss-guarded-agent",
+          "title": "Boss Fight: Audited Multi-Tool Agent with CI Eval Gate",
+          "order_index": 6,
+          "is_boss_fight": true,
+          "domain_tag": "Agents/Evals",
+          "prerequisites": [
+            "w5-evals-llmops"
+          ],
+          "verification_tracks": [
+            "python_pytest",
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "prompt_injection",
+            "unbounded_agent_loop",
+            "overprivileged_agent_tool",
+            "vibe_based_eval"
+          ],
+          "youtube_query": "production AI agent evaluation security audit log",
+          "preferred_channels": [
+            "Anthropic",
+            "AI Engineer"
+          ],
+          "official_docs": [
+            {
+              "title": "Anthropic Agent Evals",
+              "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Eval Regression Gate",
+            "Audit Trail",
+            "Circuit Breaker"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "world-6-capstone",
+      "title": "World 6: System Design & AI Code Auditing",
+      "order_index": 6,
+      "description": "Unite deterministic backend engineering and probabilistic AI into production-grade architecture and ruthless code audits.",
+      "nodes": [
+        {
+          "slug": "w6-hybrid-architecture",
+          "title": "Designing Hybrid Deterministic + AI Systems",
+          "order_index": 1,
+          "is_boss_fight": false,
+          "domain_tag": "System Design",
+          "prerequisites": [
+            "w3-boss-prod-release",
+            "w5-boss-guarded-agent"
+          ],
+          "verification_tracks": [
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "ai_in_critical_deterministic_path",
+            "single_point_of_failure",
+            "missing_fallback_path"
+          ],
+          "youtube_query": "system design AI backend architecture hybrid production",
+          "preferred_channels": [
+            "ByteByteGo",
+            "Jordan has no life"
+          ],
+          "official_docs": [
+            {
+              "title": "System Design Primer",
+              "url": "https://github.com/donnemartin/system-design-primer"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Graceful Degradation",
+            "Deterministic Boundary",
+            "System Bottleneck"
+          ]
+        },
+        {
+          "slug": "w6-latency-cost-tradeoffs",
+          "title": "Latency Budgets, Token Economics & Trade-offs",
+          "order_index": 2,
+          "is_boss_fight": false,
+          "domain_tag": "System Design",
+          "prerequisites": [
+            "w6-hybrid-architecture"
+          ],
+          "verification_tracks": [
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "unbounded_tail_latency",
+            "unit_economics_mismatch",
+            "missing_streaming_ttft"
+          ],
+          "youtube_query": "system design latency budget TTFT throughput cost tradeoffs",
+          "preferred_channels": [
+            "ByteByteGo",
+            "Jordan has no life"
+          ],
+          "official_docs": [
+            {
+              "title": "Martin Fowler Architecture Guide",
+              "url": "https://martinfowler.com/architecture/"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Time to First Token (TTFT)",
+            "Latency Budget",
+            "Trade-off Analysis",
+            "Unit Economics"
+          ]
+        },
+        {
+          "slug": "w6-ai-code-audit-backend",
+          "title": "Auditing AI-Generated Backend Code",
+          "order_index": 3,
+          "is_boss_fight": false,
+          "domain_tag": "Security",
+          "prerequisites": [
+            "w6-latency-cost-tradeoffs"
+          ],
+          "verification_tracks": [
+            "python_pytest",
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "sql_injection_subtle",
+            "race_condition",
+            "broken_rbac",
+            "resource_leak"
+          ],
+          "youtube_query": "code review security vulnerabilities backend Python SQL",
+          "preferred_channels": [
+            "ArjanCodes",
+            "Hussein Nasser"
+          ],
+          "official_docs": [
+            {
+              "title": "OWASP Secure Coding Practices",
+              "url": "https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "AI Code Audit",
+            "Silent Vulnerability",
+            "Trust Boundary"
+          ]
+        },
+        {
+          "slug": "w6-ai-code-audit-agents",
+          "title": "Auditing AI-Generated RAG & Agent Systems",
+          "order_index": 4,
+          "is_boss_fight": false,
+          "domain_tag": "Agents/Evals",
+          "prerequisites": [
+            "w6-ai-code-audit-backend"
+          ],
+          "verification_tracks": [
+            "python_pytest",
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "rag_permission_leak",
+            "indirect_prompt_injection",
+            "unbounded_agent_loop",
+            "token_budget_blowup"
+          ],
+          "youtube_query": "AI agent security audit vulnerabilities production failure modes",
+          "preferred_channels": [
+            "AI Engineer",
+            "Anthropic"
+          ],
+          "official_docs": [
+            {
+              "title": "OWASP Agentic Security Risks",
+              "url": "https://genai.owasp.org/"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Confused Deputy",
+            "Data Exfiltration",
+            "Tool Sandboxing"
+          ]
+        },
+        {
+          "slug": "w6-incident-postmortem",
+          "title": "Production Incident Triage & Post-Mortems",
+          "order_index": 5,
+          "is_boss_fight": false,
+          "domain_tag": "System Design",
+          "prerequisites": [
+            "w6-ai-code-audit-agents"
+          ],
+          "verification_tracks": [
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "symptom_patching",
+            "missing_runbook",
+            "cascading_failure"
+          ],
+          "youtube_query": "production outage postmortem root cause analysis SRE backend",
+          "preferred_channels": [
+            "ByteByteGo",
+            "Jordan has no life"
+          ],
+          "official_docs": [
+            {
+              "title": "Google SRE Book: Postmortem Culture",
+              "url": "https://sre.google/sre-book/postmortem-culture/"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "Blameless Post-Mortem",
+            "Cascading Failure",
+            "MTTR",
+            "Five Whys"
+          ]
+        },
+        {
+          "slug": "w6-boss-capstone",
+          "title": "Final Boss: Hybrid Platform Architecture & 5-Flaw Audit",
+          "order_index": 6,
+          "is_boss_fight": true,
+          "domain_tag": "System Design",
+          "prerequisites": [
+            "w6-incident-postmortem"
+          ],
+          "verification_tracks": [
+            "python_pytest",
+            "audit_or_design"
+          ],
+          "root_cause_tags": [
+            "race_condition",
+            "rag_permission_leak",
+            "prompt_injection",
+            "ai_in_critical_deterministic_path",
+            "unbounded_tail_latency"
+          ],
+          "youtube_query": "senior backend staff engineer system design walkthrough",
+          "preferred_channels": [
+            "Jordan has no life",
+            "ByteByteGo"
+          ],
+          "official_docs": [
+            {
+              "title": "Architecture Decision Records (ADR)",
+              "url": "https://adr.github.io/"
+            }
+          ],
+          "starter_lexicon_terms": [
+            "ADR",
+            "End-to-End Ownership",
+            "Defense in Depth"
+          ]
+        }
+      ]
+    }
+  ]
+}
